@@ -35,29 +35,30 @@ export default function ProjectCard({
     <motion.article
       layout
       {...motionProps}
-      className="project-card-frame group relative rounded-[20px] overflow-hidden border border-line aspect-[4/4.6] transition-all duration-300 hover:-translate-y-[7px] hover:border-[rgba(214,33,51,0.45)] hover:shadow-[var(--shadow)]"
+      className="project-card-frame group relative flex flex-col rounded-[20px] overflow-hidden border border-line transition-all duration-300 hover:-translate-y-[7px] hover:border-[rgba(214,33,51,0.45)] hover:shadow-[var(--shadow)]"
       style={{ background: "var(--surface-strong)" }}
     >
-      {/* ── Image — fills the entire card in both themes ── */}
-      <Image
-        src={p.image}
-        alt={p.alt}
-        fill
-        sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
-        className="project-card-img object-cover transition-all duration-[800ms] group-hover:scale-[1.06]"
-        loading="lazy"
-      />
+      <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-surface">
+        <Image
+          src={p.image}
+          alt={p.alt}
+          fill
+          sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
+          className="project-card-img object-contain transition-all duration-[800ms]"
+          loading="lazy"
+        />
+      </div>
 
       {/* ══════════════════════════════════════════
-          DARK THEME OVERLAY
-          Gradient scrim + all text over the photo.
+          DARK THEME PANEL
+          Gradient scrim behind the panel text.
           Hidden in light mode via CSS (.pc-dark).
       ══════════════════════════════════════════ */}
-      <div className="pc-dark absolute inset-0 flex flex-col justify-end p-6">
+      <div className="pc-dark relative flex flex-1 flex-col justify-end p-6">
         {/* scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(4,5,8,0.96)] via-[rgba(4,5,8,0.68)] to-[rgba(4,5,8,0.20)] pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col justify-end h-full">
+        <div className="relative z-10 flex flex-col justify-end">
           <div className="flex flex-wrap gap-2 mb-3">
             <span className="font-syncopate text-[9.5px] font-bold tracking-[0.1em] uppercase px-[11px] py-[5px] rounded-full bg-[rgba(214,33,51,0.92)] text-white">
               {p.category}
@@ -99,22 +100,15 @@ export default function ProjectCard({
       </div>
 
       {/* ══════════════════════════════════════════
-          LIGHT THEME OVERLAY
-          Single absolutely-positioned div covers
-          the bottom ~60% of the card. The top
-          portion is a CSS gradient fade from fully
-          transparent → white, so there is no hard
-          edge div that can glitch on hover.
+          LIGHT THEME PANEL
+          The top portion is a CSS gradient fade to
+          white, so there is no hard edge.
           Hidden in dark mode via CSS (.pc-light).
       ══════════════════════════════════════════ */}
       <div
-        className="pc-light absolute inset-x-0 bottom-0 hidden flex-col"
-        style={{ height: "59%" }}
+        className="pc-light relative flex flex-1 flex-col"
       >
-        {/*
-          Single background div — top 28% fades from white/0 to white,
-          bottom 72% is solid white. No child div boundary = no seam.
-        */}
+        {/* Single background div avoids a visible seam between gradient and solid white. */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -123,8 +117,7 @@ export default function ProjectCard({
           }}
         />
 
-        {/* Content sits in the solid-white zone — pt-8 clears the 28% fade at any card size */}
-        <div className="relative flex flex-col h-full px-5 pb-5 pt-8 overflow-hidden">
+        <div className="relative flex flex-col flex-1 px-5 pb-5 pt-8 overflow-hidden">
           <div className="flex flex-wrap gap-2 mb-[10px]">
             <span className="font-syncopate text-[9.5px] font-bold tracking-[0.1em] uppercase px-[11px] py-[5px] rounded-full bg-[rgba(214,33,51,0.92)] text-white">
               {p.category}

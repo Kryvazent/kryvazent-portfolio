@@ -24,7 +24,7 @@ export const ALL_PROJECTS: Project[] = [
     link: "https://rajapuraherbal.lk",
   },
   {
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800",
+    image: "/partners/emergesl-bg.png",
     alt: "Emerge Sri Lanka community and social impact platform",
     category: "Web Application",
     outcome: "Live platform",
