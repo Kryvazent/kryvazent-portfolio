@@ -58,7 +58,7 @@ const PLANS = [
 ] as const;
 
 export default function PricingNew() {
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState<string | null>("");
   useEffect(() => {
     fetch("https://ipapi.co/json/")
       .then((r) => r.json())
@@ -192,3 +192,4 @@ export default function PricingNew() {
     </section>
   );
 }
+
