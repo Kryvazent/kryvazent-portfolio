@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, ChevronRight, Zap, Cpu, Shield } from "lucide-react";
 import FloatingShapes from "@/components/FloatingShapes";
+import { useEffect, useState } from "react";
 
 const PLANS = [
   {
@@ -11,6 +12,7 @@ const PLANS = [
     name: "Starter",
     audience: "For founders and small teams launching a first product",
     price: "$2,500",
+    lkPrice: "LKR 20,000",
     pricePrefix: "Starting at",
     note: "Fixed scope, quoted after a short discovery call",
     highlighted: false,
@@ -26,6 +28,7 @@ const PLANS = [
     name: "Growth",
     audience: "For businesses scaling an existing product or adding new capability",
     price: "$6,000",
+    lkPrice: "LKR 100,000",
     pricePrefix: "Starting at",
     note: "Scoped per project",
     highlighted: true,
@@ -55,6 +58,17 @@ const PLANS = [
 ] as const;
 
 export default function PricingNew() {
+  const [country, setCountry] = useState<string | null>("");
+  useEffect(() => {
+    fetch("https://ipapi.co/json/")
+      .then((r) => r.json())
+      .then((data) => {
+        setCountry(data.country_code ?? null)
+        // setCountry("USA")
+      })
+      .catch(() => setCountry(null));
+  }, [])
+
   return (
     <section
       id="pricing"
@@ -99,17 +113,16 @@ export default function PricingNew() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
               className={`relative flex flex-col rounded-[22px] p-[32px_28px] overflow-hidden transition-all duration-300
-                ${
-                  plan.highlighted
-                    ? "order-first md:order-none border-0 shadow-[0_22px_56px_rgba(214,33,51,0.22)] md:-translate-y-[10px] md:hover:-translate-y-[15px]"
-                    : "border border-line bg-background hover:-translate-y-[6px] hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:border-[rgba(214,33,51,0.35)]"
+                ${plan.highlighted
+                  ? "order-first md:order-none border-0 shadow-[0_22px_56px_rgba(214,33,51,0.22)] md:-translate-y-[10px] md:hover:-translate-y-[15px]"
+                  : "border border-line bg-background hover:-translate-y-[6px] hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:border-[rgba(214,33,51,0.35)]"
                 }`}
               style={
                 plan.highlighted
                   ? {
-                      background: "linear-gradient(var(--background),var(--background)) padding-box, linear-gradient(135deg,#FF4757,#D62133,#A31527) border-box",
-                      border: "1.5px solid transparent",
-                    }
+                    background: "linear-gradient(var(--background),var(--background)) padding-box, linear-gradient(135deg,#FF4757,#D62133,#A31527) border-box",
+                    border: "1.5px solid transparent",
+                  }
                   : {}
               }
             >
@@ -127,11 +140,10 @@ export default function PricingNew() {
               {/* Head */}
               <div className="relative z-10 flex items-center gap-[13px] mb-[14px]">
                 <div
-                  className={`w-[46px] h-[46px] rounded-[13px] flex items-center justify-center flex-shrink-0 ${
-                    plan.highlighted
-                      ? "bg-gradient-to-br from-[#FF4757] via-[#D62133] to-[#A31527] text-white shadow-[0_6px_18px_rgba(214,33,51,0.4)]"
-                      : "bg-[rgba(214,33,51,0.10)] text-primary border border-[rgba(214,33,51,0.25)]"
-                  }`}
+                  className={`w-[46px] h-[46px] rounded-[13px] flex items-center justify-center flex-shrink-0 ${plan.highlighted
+                    ? "bg-gradient-to-br from-[#FF4757] via-[#D62133] to-[#A31527] text-white shadow-[0_6px_18px_rgba(214,33,51,0.4)]"
+                    : "bg-[rgba(214,33,51,0.10)] text-primary border border-[rgba(214,33,51,0.25)]"
+                    }`}
                 >
                   <plan.Icon className="w-[21px] h-[21px]" />
                 </div>
@@ -143,7 +155,7 @@ export default function PricingNew() {
               <div className="relative z-10 pb-5">
                 <p className="font-syncopate font-black text-[26px] tracking-[-0.02em]">
                   {plan.pricePrefix && <small className="text-[13px] font-semibold text-muted tracking-normal">{plan.pricePrefix} </small>}
-                  {plan.price}
+                  {country === "LK" && "lkPrice" in plan ? plan.lkPrice : plan.price}
                 </p>
                 <p className="text-subtle text-[12.5px] mt-[6px] font-rajdhani">{plan.note}</p>
               </div>
@@ -151,10 +163,9 @@ export default function PricingNew() {
               <Link
                 href="#contact"
                 className={`relative z-10 mb-[26px] flex w-full items-center justify-center gap-2 overflow-hidden rounded-[12px] py-[14px] font-syncopate text-[12px] font-bold uppercase tracking-[0.04em] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] group/cta
-                  ${
-                    plan.highlighted
-                      ? "bg-gradient-to-br from-[#FF4757] via-[#D62133] to-[#A31527] text-white hover:shadow-[0_0_24px_rgba(214,33,51,0.45)]"
-                      : "border border-line bg-surface text-foreground hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_0_20px_rgba(214,33,51,0.35)]"
+                  ${plan.highlighted
+                    ? "bg-gradient-to-br from-[#FF4757] via-[#D62133] to-[#A31527] text-white hover:shadow-[0_0_24px_rgba(214,33,51,0.45)]"
+                    : "border border-line bg-surface text-foreground hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_0_20px_rgba(214,33,51,0.35)]"
                   }`}
               >
                 <span className="relative z-10">Book a discovery call</span>
@@ -181,3 +192,5 @@ export default function PricingNew() {
     </section>
   );
 }
+
+
