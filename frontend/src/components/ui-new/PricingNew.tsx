@@ -155,7 +155,7 @@ export default function PricingNew() {
               <div className="relative z-10 pb-5">
                 <p className="font-syncopate font-black text-[26px] tracking-[-0.02em]">
                   {plan.pricePrefix && <small className="text-[13px] font-semibold text-muted tracking-normal">{plan.pricePrefix} </small>}
-                  {country == "LK" ? plan.lkPrice : plan.price}
+                  {country === "LK" && "lkPrice" in plan ? plan.lkPrice : plan.price}
                 </p>
                 <p className="text-subtle text-[12.5px] mt-[6px] font-rajdhani">{plan.note}</p>
               </div>
@@ -192,4 +192,5 @@ export default function PricingNew() {
     </section>
   );
 }
+
 
